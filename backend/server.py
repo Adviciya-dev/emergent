@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,9 +6,11 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
+import random
+import string
 
 
 ROOT_DIR = Path(__file__).parent
@@ -26,9 +28,16 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 
+def generate_order_number():
+    """Generate a unique order number like TORA-2025-ABCD1234"""
+    year = datetime.now().year
+    random_part = ''.join(random.choices(string.ascii_uppercase + string.digits, k=8))
+    return f"TORA-{year}-{random_part}"
+
+
 # Define Models
 class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
@@ -36,6 +45,45 @@ class StatusCheck(BaseModel):
 
 class StatusCheckCreate(BaseModel):
     client_name: str
+
+
+# Order Models
+class CustomerInfo(BaseModel):
+    name: str
+    phone: str
+    email: Optional[str] = None
+    address: Optional[str] = None
+    notes: Optional[str] = None
+
+class OrderItem(BaseModel):
+    productId: int
+    name: str
+    weight: str
+    purity: str
+    quantity: int
+    priceUSD: float
+    priceBHD: float
+
+class OrderCreate(BaseModel):
+    customer: CustomerInfo
+    items: List[OrderItem]
+    totalUSD: float
+    totalBHD: float
+    goldPriceAtOrder: Optional[float] = None
+
+class Order(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    orderNumber: str = Field(default_factory=generate_order_number)
+    customer: CustomerInfo
+    items: List[OrderItem]
+    totalUSD: float
+    totalBHD: float
+    goldPriceAtOrder: Optional[float] = None
+    status: str = "pending"
+    createdAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updatedAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
