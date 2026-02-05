@@ -1,23 +1,33 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Chatbot from '../components/chat/Chatbot';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from 'lucide-react';
+import { fetchMetalPrices } from '../services/priceService';
 
 const CartPage = () => {
   const [cartItems, setCartItems] = useState([]);
+  const [prices, setPrices] = useState({ gold: null, silver: null });
 
-  // Load cart from localStorage on mount
+  const loadPrices = useCallback(async () => {
+    try {
+      const data = await fetchMetalPrices();
+      setPrices({ gold: data.gold, silver: data.silver });
+    } catch (error) {
+      console.error('Failed to fetch prices:', error);
+    }
+  }, []);
+
   useEffect(() => {
+    loadPrices();
     const savedCart = localStorage.getItem('toraCart');
     if (savedCart) {
       setCartItems(JSON.parse(savedCart));
     }
-  }, []);
+  }, [loadPrices]);
 
-  // Save cart to localStorage whenever it changes
   useEffect(() => {
     localStorage.setItem('toraCart', JSON.stringify(cartItems));
   }, [cartItems]);
@@ -47,25 +57,24 @@ const CartPage = () => {
   const subtotalUSD = cartItems.reduce((sum, item) => sum + item.priceUSD * item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-black">
       <Header cartCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)} />
       
-      {/* Hero Section */}
-      <section className="bg-[#2B3A5C] pt-32 pb-12">
+      <section className="pt-32 pb-12">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold text-white">Shopping Cart</h1>
+          <h1 className="text-3xl md:text-4xl font-bold font-['Playfair_Display'] gold-text">Shopping Cart</h1>
         </div>
       </section>
 
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4">
           {cartItems.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-2xl shadow-lg">
-              <ShoppingBag className="w-20 h-20 text-gray-300 mx-auto mb-6" />
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">Your cart is empty</h2>
-              <p className="text-gray-600 mb-8">Browse our products and add items to your cart.</p>
+            <div className="text-center py-20 premium-card rounded-3xl gold-glow">
+              <ShoppingBag className="w-20 h-20 text-yellow-500/30 mx-auto mb-6" />
+              <h2 className="text-2xl font-semibold text-white mb-4 font-['Playfair_Display']">Your cart is empty</h2>
+              <p className="text-gray-500 mb-8">Browse our products and add items to your cart.</p>
               <Link to="/products">
-                <Button className="bg-[#2B3A5C] hover:bg-[#1e2a45] text-white px-8 py-6 rounded-full">
+                <Button className="gold-button px-8 py-6 rounded-full">
                   <ArrowLeft className="mr-2 w-5 h-5" />
                   Continue Shopping
                 </Button>
@@ -73,13 +82,9 @@ const CartPage = () => {
             </div>
           ) : (
             <div className="grid lg:grid-cols-3 gap-8">
-              {/* Cart Items */}
               <div className="lg:col-span-2 space-y-4">
                 {cartItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-white rounded-2xl p-6 shadow-lg flex gap-6"
-                  >
+                  <div key={item.id} className="premium-card rounded-2xl p-6 flex gap-6 gold-glow-hover transition-all">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -88,36 +93,36 @@ const CartPage = () => {
                     <div className="flex-1">
                       <div className="flex justify-between items-start">
                         <div>
-                          <p className="text-sm text-gray-500">{item.weight}</p>
-                          <h3 className="font-semibold text-gray-900">{item.name}</h3>
-                          <p className="text-xs text-gray-400">Purity: {item.purity}</p>
+                          <p className="text-sm text-yellow-500/60">{item.weight}</p>
+                          <h3 className="font-semibold text-white font-['Playfair_Display']">{item.name}</h3>
+                          <p className="text-xs text-gray-500">Purity: {item.purity}</p>
                         </div>
                         <button
                           onClick={() => removeItem(item.id)}
-                          className="text-gray-400 hover:text-red-500 transition-colors"
+                          className="text-gray-500 hover:text-red-500 transition-colors"
                         >
                           <Trash2 className="w-5 h-5" />
                         </button>
                       </div>
                       
                       <div className="mt-4 flex items-center justify-between">
-                        <div className="flex items-center gap-3 bg-gray-100 rounded-full px-2 py-1">
+                        <div className="flex items-center gap-3 bg-black rounded-full px-2 py-1 border border-yellow-500/20">
                           <button
                             onClick={() => updateQuantity(item.id, -1)}
-                            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
+                            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-yellow-500/10 text-yellow-500 transition-colors"
                           >
                             <Minus className="w-4 h-4" />
                           </button>
-                          <span className="font-semibold min-w-[24px] text-center">{item.quantity}</span>
+                          <span className="font-semibold min-w-[24px] text-center text-white">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.id, 1)}
-                            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
+                            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-yellow-500/10 text-yellow-500 transition-colors"
                           >
                             <Plus className="w-4 h-4" />
                           </button>
                         </div>
                         <div className="text-right">
-                          <p className="font-bold text-gray-900">B {formatPrice(item.priceBHD * item.quantity)}</p>
+                          <p className="font-bold gold-text">B {formatPrice(item.priceBHD * item.quantity)}</p>
                           <p className="text-sm text-gray-500">$ {formatPrice(item.priceUSD * item.quantity)}</p>
                         </div>
                       </div>
@@ -125,39 +130,38 @@ const CartPage = () => {
                   </div>
                 ))}
 
-                <Link to="/products" className="inline-flex items-center gap-2 text-[#2B3A5C] hover:text-amber-600 transition-colors mt-4">
+                <Link to="/products" className="inline-flex items-center gap-2 text-yellow-500 hover:text-yellow-400 transition-colors mt-4">
                   <ArrowLeft className="w-4 h-4" />
                   Continue Shopping
                 </Link>
               </div>
 
-              {/* Order Summary */}
               <div>
-                <div className="bg-white rounded-2xl p-8 shadow-lg sticky top-32">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-6">Order Summary</h2>
+                <div className="premium-card rounded-2xl p-8 gold-glow sticky top-32">
+                  <h2 className="text-xl font-semibold text-white mb-6 font-['Playfair_Display']">Order Summary</h2>
                   
                   <div className="space-y-4 mb-6">
-                    <div className="flex justify-between text-gray-600">
+                    <div className="flex justify-between text-gray-400">
                       <span>Items ({cartItems.reduce((sum, item) => sum + item.quantity, 0)})</span>
-                      <span>B {formatPrice(subtotal)}</span>
+                      <span className="text-white">B {formatPrice(subtotal)}</span>
                     </div>
-                    <div className="flex justify-between text-gray-600">
+                    <div className="flex justify-between text-gray-400">
                       <span>Shipping</span>
-                      <span className="text-green-600">Free</span>
+                      <span className="text-green-500">Free</span>
                     </div>
                   </div>
 
-                  <div className="border-t pt-4 mb-6">
+                  <div className="border-t border-yellow-500/20 pt-4 mb-6">
                     <div className="flex justify-between items-center">
-                      <span className="text-lg font-semibold text-gray-900">Total</span>
+                      <span className="text-lg font-semibold text-white">Total</span>
                       <div className="text-right">
-                        <p className="text-2xl font-bold text-gray-900">B {formatPrice(subtotal)}</p>
+                        <p className="text-2xl font-bold gold-text">B {formatPrice(subtotal)}</p>
                         <p className="text-sm text-gray-500">$ {formatPrice(subtotalUSD)}</p>
                       </div>
                     </div>
                   </div>
 
-                  <Button className="w-full bg-amber-500 hover:bg-amber-600 text-white py-6 rounded-full text-lg">
+                  <Button className="w-full gold-button py-6 rounded-full text-lg">
                     Proceed to Checkout
                   </Button>
 
@@ -172,7 +176,7 @@ const CartPage = () => {
       </section>
 
       <Footer />
-      <Chatbot />
+      <Chatbot goldPrice={prices.gold} silverPrice={prices.silver} />
     </div>
   );
 };
