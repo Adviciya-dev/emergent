@@ -10,6 +10,17 @@ import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
 import { Toaster } from '../components/ui/toaster';
 
+const ContactInfoCard = ({ icon: Icon, title, line1, line2 }) => (
+  <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <div className="w-14 h-14 rounded-2xl bg-[#2B3A5C] flex items-center justify-center mb-4">
+      <Icon className="w-7 h-7 text-white" />
+    </div>
+    <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
+    <p className="text-gray-600 text-sm">{line1}</p>
+    <p className="text-gray-600 text-sm">{line2}</p>
+  </div>
+);
+
 const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -31,7 +42,6 @@ const ContactPage = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
     setTimeout(() => {
       toast({
         title: 'Message Sent!',
@@ -48,71 +58,54 @@ const ContactPage = () => {
     }, 1000);
   };
 
-  const contactInfo = [
-    {
-      icon: MapPin,
-      title: 'Visit Us',
-      details: ['Dubai Gold Souk, Deira', 'Dubai, UAE'],
-    },
-    {
-      icon: Phone,
-      title: 'Call Us',
-      details: ['+971 4 226 4000', '+971 50 123 4567'],
-    },
-    {
-      icon: Mail,
-      title: 'Email Us',
-      details: ['info@torabullion.com', 'sales@torabullion.com'],
-    },
-    {
-      icon: Clock,
-      title: 'Working Hours',
-      details: ['Daily: 9:00 AM - 10:00 PM', 'Friday: 2:00 PM - 10:00 PM'],
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
       <Toaster />
       
-      {/* Hero Section */}
       <section className="bg-[#2B3A5C] pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h1>
           <p className="text-white/80 text-lg max-w-2xl mx-auto">
-            Have questions about gold or silver investment? We're here to help. Reach out to us anytime.
+            Have questions about gold or silver investment? We're here to help.
           </p>
         </div>
       </section>
 
-      {/* Contact Info Cards */}
       <section className="py-16 -mt-10">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactInfo.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-[#2B3A5C] flex items-center justify-center mb-4">
-                  <item.icon className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
-                {item.details.map((detail, i) => (
-                  <p key={i} className="text-gray-600 text-sm">{detail}</p>
-                ))}
-              </div>
-            ))}
+            <ContactInfoCard 
+              icon={MapPin} 
+              title="Visit Us" 
+              line1="Dubai Gold Souk, Deira" 
+              line2="Dubai, UAE" 
+            />
+            <ContactInfoCard 
+              icon={Phone} 
+              title="Call Us" 
+              line1="+971 4 226 4000" 
+              line2="+971 50 123 4567" 
+            />
+            <ContactInfoCard 
+              icon={Mail} 
+              title="Email Us" 
+              line1="info@torabullion.com" 
+              line2="sales@torabullion.com" 
+            />
+            <ContactInfoCard 
+              icon={Clock} 
+              title="Working Hours" 
+              line1="Daily: 9:00 AM - 10:00 PM" 
+              line2="Friday: 2:00 PM - 10:00 PM" 
+            />
           </div>
         </div>
       </section>
 
-      {/* Contact Form & Map */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Form */}
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">Send us a Message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -192,7 +185,6 @@ const ContactPage = () => {
               </form>
             </div>
 
-            {/* Map */}
             <div className="rounded-2xl overflow-hidden shadow-lg h-[500px]">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.5427685285!2d55.29714131501297!3d25.272041983862095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f433df4d07c65%3A0x3ed7b8b3f3f7c0a0!2sDubai%20Gold%20Souk!5e0!3m2!1sen!2sae!4v1620000000000!5m2!1sen!2sae"
