@@ -62,13 +62,6 @@ const ContactPage = () => {
     }, 1000);
   };
 
-  const contactInfo = [
-    { icon: MapPin, title: 'Visit Us', line1: 'Dubai Gold Souk, Deira', line2: 'Dubai, UAE' },
-    { icon: Phone, title: 'Call Us', line1: '+971 4 226 4000', line2: '+971 50 123 4567' },
-    { icon: Mail, title: 'Email Us', line1: 'info@torabullion.com', line2: 'sales@torabullion.com' },
-    { icon: Clock, title: 'Working Hours', line1: 'Daily: 9:00 AM - 10:00 PM', line2: 'Friday: 2:00 PM - 10:00 PM' },
-  ];
-
   return (
     <div className="min-h-screen bg-black">
       <Header />
@@ -95,16 +88,41 @@ const ContactPage = () => {
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactInfo.map((item, index) => (
-              <div key={index} className="premium-card rounded-2xl p-6 gold-glow-hover transition-all duration-300">
-                <div className="w-14 h-14 rounded-2xl gold-shimmer flex items-center justify-center mb-4">
-                  <item.icon className="w-7 h-7 text-black" />
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-2 font-['Playfair_Display']">{item.title}</h3>
-                <p className="text-gray-500 text-sm">{item.line1}</p>
-                <p className="text-gray-500 text-sm">{item.line2}</p>
+            <div className="premium-card rounded-2xl p-6 gold-glow-hover transition-all duration-300">
+              <div className="w-14 h-14 rounded-2xl gold-shimmer flex items-center justify-center mb-4">
+                <MapPin className="w-7 h-7 text-black" />
               </div>
-            ))}
+              <h3 className="text-lg font-semibold text-white mb-2 font-['Playfair_Display']">Visit Us</h3>
+              <p className="text-gray-500 text-sm">Dubai Gold Souk, Deira</p>
+              <p className="text-gray-500 text-sm">Dubai, UAE</p>
+            </div>
+
+            <div className="premium-card rounded-2xl p-6 gold-glow-hover transition-all duration-300">
+              <div className="w-14 h-14 rounded-2xl gold-shimmer flex items-center justify-center mb-4">
+                <Phone className="w-7 h-7 text-black" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2 font-['Playfair_Display']">Call Us</h3>
+              <p className="text-gray-500 text-sm">+971 4 226 4000</p>
+              <p className="text-gray-500 text-sm">+971 50 123 4567</p>
+            </div>
+
+            <div className="premium-card rounded-2xl p-6 gold-glow-hover transition-all duration-300">
+              <div className="w-14 h-14 rounded-2xl gold-shimmer flex items-center justify-center mb-4">
+                <Mail className="w-7 h-7 text-black" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2 font-['Playfair_Display']">Email Us</h3>
+              <p className="text-gray-500 text-sm">info@torabullion.com</p>
+              <p className="text-gray-500 text-sm">sales@torabullion.com</p>
+            </div>
+
+            <div className="premium-card rounded-2xl p-6 gold-glow-hover transition-all duration-300">
+              <div className="w-14 h-14 rounded-2xl gold-shimmer flex items-center justify-center mb-4">
+                <Clock className="w-7 h-7 text-black" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2 font-['Playfair_Display']">Working Hours</h3>
+              <p className="text-gray-500 text-sm">Daily: 9:00 AM - 10:00 PM</p>
+              <p className="text-gray-500 text-sm">Friday: 2:00 PM - 10:00 PM</p>
+            </div>
           </div>
         </div>
       </section>
