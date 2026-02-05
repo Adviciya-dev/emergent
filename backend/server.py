@@ -114,6 +114,78 @@ async def get_status_checks():
     
     return status_checks
 
+
+# Order Routes
+@api_router.post("/orders")
+async def create_order(order_input: OrderCreate):
+    """Create a new order"""
+    try:
+        order = Order(
+            customer=order_input.customer,
+            items=order_input.items,
+            totalUSD=order_input.totalUSD,
+            totalBHD=order_input.totalBHD,
+            goldPriceAtOrder=order_input.goldPriceAtOrder,
+        )
+        
+        # Convert to dict for MongoDB
+        doc = order.model_dump()
+        doc['createdAt'] = doc['createdAt'].isoformat()
+        doc['updatedAt'] = doc['updatedAt'].isoformat()
+        
+        await db.orders.insert_one(doc)
+        
+        logger.info(f"New order created: {order.orderNumber}")
+        
+        return {
+            "success": True,
+            "orderNumber": order.orderNumber,
+            "message": "Order placed successfully"
+        }
+    except Exception as e:
+        logger.error(f"Error creating order: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to create order")
+
+
+@api_router.get("/orders")
+async def get_orders():
+    """Get all orders (admin)"""
+    orders = await db.orders.find({}, {"_id": 0}).to_list(1000)
+    return orders
+
+
+@api_router.get("/orders/{order_number}")
+async def get_order(order_number: str):
+    """Get a specific order by order number"""
+    order = await db.orders.find_one({"orderNumber": order_number}, {"_id": 0})
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+    return order
+
+
+@api_router.patch("/orders/{order_number}/status")
+async def update_order_status(order_number: str, status: str):
+    """Update order status"""
+    valid_statuses = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"]
+    if status not in valid_statuses:
+        raise HTTPException(status_code=400, detail=f"Invalid status. Must be one of: {valid_statuses}")
+    
+    result = await db.orders.update_one(
+        {"orderNumber": order_number},
+        {
+            "$set": {
+                "status": status,
+                "updatedAt": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    if result.modified_count == 0:
+        raise HTTPException(status_code=404, detail="Order not found")
+    
+    return {"success": True, "message": f"Order status updated to {status}"}
+
+
 # Include the router in the main app
 app.include_router(api_router)
 
