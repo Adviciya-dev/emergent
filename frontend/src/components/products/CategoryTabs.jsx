@@ -1,6 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '../ui/button';
 
 const CategoryTabs = ({ categories, activeCategory, onCategoryChange }) => {
   const scrollRef = useRef(null);
@@ -38,9 +37,9 @@ const CategoryTabs = ({ categories, activeCategory, onCategoryChange }) => {
       {showLeftArrow && (
         <button
           onClick={() => scroll('left')}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white shadow-lg rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors"
+          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black border border-yellow-500/30 rounded-full flex items-center justify-center hover:bg-yellow-500/10 hover:border-yellow-500 transition-all"
         >
-          <ChevronLeft className="w-5 h-5 text-gray-600" />
+          <ChevronLeft className="w-5 h-5 text-yellow-500" />
         </button>
       )}
 
@@ -57,8 +56,8 @@ const CategoryTabs = ({ categories, activeCategory, onCategoryChange }) => {
             onClick={() => onCategoryChange(category.id)}
             className={`flex-shrink-0 px-6 py-3 rounded-full text-sm font-medium tracking-wide transition-all duration-300 ${
               activeCategory === category.id
-                ? 'bg-[#2B3A5C] text-white shadow-lg'
-                : 'bg-white text-gray-600 border border-gray-200 hover:border-[#2B3A5C] hover:text-[#2B3A5C]'
+                ? 'gold-shimmer text-black font-bold shadow-lg shadow-yellow-500/30'
+                : 'bg-black text-gray-400 border border-yellow-500/20 hover:border-yellow-500 hover:text-yellow-500'
             }`}
           >
             {category.name}
@@ -70,9 +69,9 @@ const CategoryTabs = ({ categories, activeCategory, onCategoryChange }) => {
       {showRightArrow && (
         <button
           onClick={() => scroll('right')}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white shadow-lg rounded-full flex items-center justify-center hover:bg-gray-50 transition-colors"
+          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black border border-yellow-500/30 rounded-full flex items-center justify-center hover:bg-yellow-500/10 hover:border-yellow-500 transition-all"
         >
-          <ChevronRight className="w-5 h-5 text-gray-600" />
+          <ChevronRight className="w-5 h-5 text-yellow-500" />
         </button>
       )}
     </div>
