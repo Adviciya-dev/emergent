@@ -23,15 +23,6 @@ const ServicesPage = () => {
     loadPrices();
   }, [loadPrices]);
 
-  const services = [
-    { icon: TrendingUp, title: 'Buy Gold & Silver', description: 'Purchase premium quality gold and silver bullion, bars, and coins from our certified collection.', features: ['Gold bars (1gm - 1kg)', 'Gold coins (various weights)', 'Silver bars and coins', 'PAMP certified products'] },
-    { icon: TrendingDown, title: 'Sell Your Bullion', description: 'Get the best market price for your physical gold and silver bullion with transparent pricing.', features: ['Competitive market rates', 'Instant valuation', 'Same-day payment', 'All purities accepted'] },
-    { icon: Scale, title: 'Gold Testing', description: 'Professional gold purity testing services using advanced equipment for accurate assessments.', features: ['Advanced testing equipment', 'Accurate purity reports', 'Quick turnaround', 'Certified results'] },
-    { icon: RefreshCcw, title: 'Gold Exchange', description: 'Exchange your old gold for new products or cash with fair exchange rates.', features: ['Fair exchange rates', 'Old gold accepted', 'Instant conversion', 'No hidden charges'] },
-    { icon: BarChart3, title: 'Investment Advisory', description: 'Get expert guidance on gold and silver investment strategies tailored to your goals.', features: ['Portfolio diversification', 'Market insights', 'Investment planning', 'Risk assessment'] },
-    { icon: Coins, title: 'Corporate Services', description: 'Specialized services for jewelleries and businesses requiring bulk gold and silver supplies.', features: ['Bulk orders', 'Custom requirements', 'Regular supply', 'B2B pricing'] },
-  ];
-
   return (
     <div className="min-h-screen bg-black">
       <Header />
@@ -57,23 +48,95 @@ const ServicesPage = () => {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <div key={index} className="premium-card rounded-2xl p-8 gold-glow-hover transition-all duration-500 group">
-                <div className="w-16 h-16 rounded-2xl gold-shimmer flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
-                  <service.icon className="w-8 h-8 text-black" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-3 font-['Playfair_Display'] group-hover:text-yellow-500 transition-colors">{service.title}</h3>
-                <p className="text-gray-500 mb-6 leading-relaxed">{service.description}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, i) => (
-                    <li key={i} className="text-gray-400 text-sm flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full gold-shimmer" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+            {/* Buy Gold & Silver */}
+            <div className="premium-card rounded-2xl p-8 gold-glow-hover transition-all duration-500 group">
+              <div className="w-16 h-16 rounded-2xl gold-shimmer flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
+                <TrendingUp className="w-8 h-8 text-black" />
               </div>
-            ))}
+              <h3 className="text-xl font-semibold text-white mb-3 font-['Playfair_Display'] group-hover:text-yellow-500 transition-colors">Buy Gold & Silver</h3>
+              <p className="text-gray-500 mb-6 leading-relaxed">Purchase premium quality gold and silver bullion, bars, and coins from our certified collection.</p>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Gold bars (1gm - 1kg)</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Gold coins (various weights)</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Silver bars and coins</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />PAMP certified products</li>
+              </ul>
+            </div>
+
+            {/* Sell Your Bullion */}
+            <div className="premium-card rounded-2xl p-8 gold-glow-hover transition-all duration-500 group">
+              <div className="w-16 h-16 rounded-2xl gold-shimmer flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
+                <TrendingDown className="w-8 h-8 text-black" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-3 font-['Playfair_Display'] group-hover:text-yellow-500 transition-colors">Sell Your Bullion</h3>
+              <p className="text-gray-500 mb-6 leading-relaxed">Get the best market price for your physical gold and silver bullion with transparent pricing.</p>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Competitive market rates</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Instant valuation</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Same-day payment</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />All purities accepted</li>
+              </ul>
+            </div>
+
+            {/* Gold Testing */}
+            <div className="premium-card rounded-2xl p-8 gold-glow-hover transition-all duration-500 group">
+              <div className="w-16 h-16 rounded-2xl gold-shimmer flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
+                <Scale className="w-8 h-8 text-black" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-3 font-['Playfair_Display'] group-hover:text-yellow-500 transition-colors">Gold Testing</h3>
+              <p className="text-gray-500 mb-6 leading-relaxed">Professional gold purity testing services using advanced equipment for accurate assessments.</p>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Advanced testing equipment</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Accurate purity reports</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Quick turnaround</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Certified results</li>
+              </ul>
+            </div>
+
+            {/* Gold Exchange */}
+            <div className="premium-card rounded-2xl p-8 gold-glow-hover transition-all duration-500 group">
+              <div className="w-16 h-16 rounded-2xl gold-shimmer flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
+                <RefreshCcw className="w-8 h-8 text-black" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-3 font-['Playfair_Display'] group-hover:text-yellow-500 transition-colors">Gold Exchange</h3>
+              <p className="text-gray-500 mb-6 leading-relaxed">Exchange your old gold for new products or cash with fair exchange rates.</p>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Fair exchange rates</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Old gold accepted</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Instant conversion</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />No hidden charges</li>
+              </ul>
+            </div>
+
+            {/* Investment Advisory */}
+            <div className="premium-card rounded-2xl p-8 gold-glow-hover transition-all duration-500 group">
+              <div className="w-16 h-16 rounded-2xl gold-shimmer flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
+                <BarChart3 className="w-8 h-8 text-black" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-3 font-['Playfair_Display'] group-hover:text-yellow-500 transition-colors">Investment Advisory</h3>
+              <p className="text-gray-500 mb-6 leading-relaxed">Get expert guidance on gold and silver investment strategies tailored to your goals.</p>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Portfolio diversification</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Market insights</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Investment planning</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Risk assessment</li>
+              </ul>
+            </div>
+
+            {/* Corporate Services */}
+            <div className="premium-card rounded-2xl p-8 gold-glow-hover transition-all duration-500 group">
+              <div className="w-16 h-16 rounded-2xl gold-shimmer flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-yellow-500/20">
+                <Coins className="w-8 h-8 text-black" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-3 font-['Playfair_Display'] group-hover:text-yellow-500 transition-colors">Corporate Services</h3>
+              <p className="text-gray-500 mb-6 leading-relaxed">Specialized services for jewelleries and businesses requiring bulk gold and silver supplies.</p>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Bulk orders</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Custom requirements</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />Regular supply</li>
+                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full gold-shimmer" />B2B pricing</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
