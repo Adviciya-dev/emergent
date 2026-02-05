@@ -1,23 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter, ArrowUpRight } from 'lucide-react';
+import ToraLogo from '../brand/ToraLogo';
 
 const Footer = () => {
   return (
-    <footer className="bg-black border-t border-yellow-500/10">
-      <div className="max-w-7xl mx-auto px-4 py-16">
+    <footer className="bg-[#030303] border-t border-yellow-500/10 relative overflow-hidden">
+      {/* Background glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-yellow-900/5 rounded-full blur-[100px]" />
+        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-yellow-900/5 rounded-full blur-[100px]" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Logo & About */}
           <div>
-            <div className="flex items-center gap-3 mb-6">
-              <svg className="w-10 h-10 text-yellow-500" viewBox="0 0 100 80" fill="currentColor">
-                <path d="M50 0C45 0 40 5 35 10C30 15 25 20 20 25C15 30 10 35 5 40C0 45 0 50 5 55C10 60 20 60 30 55C35 52 40 48 45 45C50 42 55 40 60 40C65 40 70 42 75 45C80 48 85 52 90 55C95 58 100 55 100 50C100 45 95 40 90 35C85 30 80 25 75 20C70 15 65 10 60 5C55 0 50 0 50 0Z" />
-                <circle cx="35" cy="30" r="8" />
-                <circle cx="65" cy="30" r="8" />
-              </svg>
-              <span className="gold-text text-xl tracking-[0.3em] font-['Playfair_Display']">TORA</span>
-            </div>
-            <p className="text-gray-500 text-sm leading-relaxed">
+            <ToraLogo size="sm" showText={true} />
+            <p className="text-gray-500 text-sm leading-relaxed mt-6">
               Tora Bullion is one of Dubai's trusted gold & silver bullion dealers, providing high-quality products that meet global refinery standards.
             </p>
           </div>
